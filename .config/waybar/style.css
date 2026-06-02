@@ -1,0 +1,319 @@
+/* =======================================
+   CONFIGURACIÓN GLOBAL Y FUENTES
+   ======================================= */
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-weight: bold;
+  font-size: 10px;
+  min-height: 0;
+  margin-top: 1px;
+  color: #f5e6e8;
+  /* Blanco pálido del personaje (Color principal) */
+}
+
+/* =======================================
+   FONDOS PRINCIPALES Y TOOLTIPS
+   ======================================= */
+window#waybar {
+  background: transparent;
+  /* Fondo general transparente */
+}
+
+.modules-left {
+  background-color: rgba(130, 20, 48, 0.5);
+  border-radius: 30px;
+  padding: 0px 2px;
+  margin: 0.25px;
+}
+
+.modules-center {
+  background-color: rgba(130, 20, 48, 0.5);
+  border-radius: 20px;
+  padding: 0px 2px;
+  margin: 0.25px;
+}
+
+.modules-right {
+  background-color: rgba(130, 20, 48, 0.5);
+  border-radius: 20px;
+  padding: 0px 2px;
+  margin: 0.25px;
+}
+
+tooltip {
+  background: rgba(5, 5, 5, 0.9);
+  /* Fondo casi negro para que sea legible */
+  border: solid 1px;
+  border-radius: 8px;
+}
+
+tooltip label {
+  color: grey;
+  font-weight: normal;
+  margin: 0.25px;
+}
+
+/* =======================================
+   ESPACIOS DE TRABAJO (WORKSPACES)
+   ======================================= */
+#workspaces {
+  margin-bottom: 0;
+  padding: 0 2px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.3);
+  /* Transparencia suave */
+  font-size: 8rem;
+}
+
+/* Estado inactivo/base de los botones */
+#workspaces button {
+  padding: 0.1rem 0.2rem;
+  margin: 0.3px 0.1px;
+  border-radius: 10px;
+  border: 0;
+  color: #f5e6e8;
+  background: linear-gradient(45deg, #e8b4bc, #110b0d, #2a0b10);
+  /* Tonos oscuros y rosas */
+  opacity: 0.5;
+  transition: all 0.3s cubic-bezier(.55, -0.68, .48, 1.682);
+  /* Animación fluida */
+}
+
+/* Estado activo del botón (Workspace actual) */
+#workspaces button.active {
+  min-width: 40px;
+  padding: 0 2px;
+  margin: 3px 2px;
+  color: #ffffff;
+  background: linear-gradient(45deg, #d92534, #110b0d);
+  /* Resalta en Carmesí */
+  opacity: 1.0;
+}
+
+/* Efecto al pasar el cursor (Hover) */
+#workspaces button:hover {
+  color: #110b0d;
+  background: linear-gradient(45deg, #e8b4bc, #d92534);
+  /* Transición de rosa a carmesí */
+  opacity: 0.8;
+}
+
+/* =======================================
+   VENTANA ACTIVA Y RECURSOS DEL SISTEMA
+   ======================================= */
+#hyprland-window {
+  color: #f5e6e8;
+  font-size: 5px;
+}
+
+#custom-cpuinfo {
+  color: #f5e6e8;
+  background: rgba(0, 0, 0, 0.5);
+  padding-left: 1px;
+  padding-right: 2px;
+  border-radius: 5px;
+}
+
+#memory {
+  color: #f5e6e8;
+  background: rgba(0, 0, 0, 0.3);
+  padding-left: 1px;
+  padding-right: 0;
+  border-radius: 5px;
+}
+
+/* Alertas de memoria */
+#memory.warning {
+  color: #e8b4bc;
+  /* Rosa en vez de amarillo clásico */
+}
+
+#memory.critical {
+  color: #d92534;
+  /* Carmesí en vez de rojo estándar */
+}
+
+#cpu {
+  color: #f5e6e8;
+  background: rgba(0, 0, 0, 0.3);
+  padding-right: 2px;
+  border-radius: 6px;
+}
+
+#custom-temperature {
+  color: #f5e6e8;
+}
+
+#custom-temperature.critical {
+  color: #d92534;
+  /* Carmesí crítico */
+}
+
+/* =======================================
+   ÍCONOS Y FECHA/HORA
+   ======================================= */
+#custom-icon {
+  color: #d92534;
+  /* Ícono de Arch Linux en Rojo Carmesí */
+  background: rgba(0, 0, 0, 0.5);
+  font-size: 16pt;
+  margin: 0 -2px -1px -2px;
+  padding: 0 1px;
+  border-radius: 0;
+  text-shadow: 0 0 1.5px rgba(0, 0, 0, 1);
+}
+
+#clock.time {
+  color: #f5e6e8;
+  background: rgba(0, 0, 0, 0.3);
+  padding-left: 2px;
+  border-radius: 5px;
+}
+
+#clock.date {
+  color: #f5e6e8;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 2px;
+  border-radius: 5px;
+}
+
+#clock.date:hover {
+  background-color: rgba(0, 0, 0, 0.5);
+  text-shadow: none;
+  box-shadow: none;
+}
+
+/* =======================================
+   AUDIO Y MULTIMEDIA (MPRIS)
+   ======================================= */
+#pulseaudio {
+  color: #f5e6e8;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 0 2px;
+  margin: 0 3px;
+  border-radius: 5px;
+}
+
+#pulseaudio:hover {
+  text-shadow: none;
+  box-shadow: none;
+}
+
+#mpris {
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 0.3rem 0.6rem;
+  margin: 0.4rem 0.25rem;
+  border-radius: 6px;
+}
+
+#mpris.playing {
+  color: #e8b4bc;
+  /* Rosa en vez de verde estándar */
+}
+
+#mpris.paused {
+  color: #888888;
+}
+
+/* =======================================
+   CONECTIVIDAD (RED Y BLUETOOTH)
+   ======================================= */
+/* Agregado #custom-network para que comparta el diseño base */
+#network,
+#custom-network {
+  background-color: rgba(0, 0, 0, 0.5);
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+
+/* Estados de red aplicados tanto al nativo como al customizado */
+#network.wifi,
+#custom-network.wifi {
+  color: #e8b4bc;
+  /* Rosa pálido cuando estás conectado a Wi-Fi */
+}
+
+#network.ethernet,
+#custom-network.ethernet {
+  color: #f5e6e8;
+  /* Blanco pálido cuando estás conectado por cable */
+}
+
+#network.disconnected,
+#custom-network.disconnected {
+  color: #d92534;
+  /* Carmesí oscuro/alerta si se cae la red */
+}
+
+#bluetooth {
+  color: #f5e6e8;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 0 5px;
+  border-radius: 6px;
+}
+
+#bluetooth.connected {
+  color: #e8b4bc;
+  /* Rosa cuando hay dispositivos conectados */
+}
+
+#bluetooth.disabled {
+  color: #d92534;
+  /* Carmesí cuando el servicio está apagado */
+}
+
+/* =======================================
+   UTILIDADES Y BANDEJA DEL SISTEMA
+   ======================================= */
+#custom-brightness {
+  color: #f5e6e8;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 0 5px;
+  border-radius: 8px;
+}
+
+#tray {
+  color: #f5e6e8;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 5px;
+}
+
+/* Campanita de Notificaciones de Swaync */
+#custom-notification {
+  color: #f5e6e8;
+  background: transparent;
+  margin: 2px 4px 2px 0;
+  padding-right: 3px;
+  padding-left: 5px;
+  border-radius: 10px;
+  transition: all 0.3s cubic-bezier(.55, -0.68, .48, 1.682);
+}
+
+#custom-notification:hover {
+  background: transparent;
+  text-shadow: none;
+  box-shadow: none;
+}
+
+/* =======================================
+   SEPARADORES DE MÓDULOS (POWERLINE)
+   ======================================= */
+#custom-left,
+#custom-right {
+  color: #e8b4bc;
+  /* Separadores externos en Rosa */
+  font-size: 15pt;
+  padding-right: 1px;
+  padding-left: 1px;
+  text-shadow: 2px 0 2px rgba(0, 0, 0, 0.2);
+}
+
+#custom-leftin,
+#custom-rightin {
+  color: #d92534;
+  /* Separadores internos en Carmesí */
+  font-size: 15pt;
+  padding: 1px;
+  text-shadow: 2px 0 2px rgba(0, 0, 0, 0.2);
+}
